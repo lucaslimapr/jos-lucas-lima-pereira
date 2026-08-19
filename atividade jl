@@ -1,0 +1,66 @@
+Quantidade total de pessoas na pesquisa
+TOTAL_PESSOAS = 15
+
+alturas = []
+soma_altura_masculino = 0
+qtd_masculino = 0
+qtd_feminino = 0
+
+print("=== COLETA DE DADOS DO GRUPO ===\n")
+
+for i in range(1, TOTAL_PESSOAS + 1):
+    print(f"Pessoa {i} de {TOTAL_PESSOAS}:")
+    
+    # Validação do gênero
+    while True:
+        genero = input("  Gênero [M/F]: ").strip().upper()
+        if genero in ['M', 'F']:
+            break
+        print("  [Ops!] Digite apenas 'M' para Masculino ou 'F' para Feminino.")
+    
+    # Validação da altura
+    while True:
+        try:
+            altura = float(input("  Altura em metros (ex: 1.75): "))
+            if altura > 0:
+                break
+            print("  [Ops!] Digite uma altura válida maior que zero.")
+        except ValueError:
+            print("  [Ops!] Entrada inválida. Digite a altura utilizando números.")
+
+    alturas.append(altura)
+    
+    # Contabilização por gênero
+    if genero == 'M':
+        soma_altura_masculino += altura
+        qtd_masculino += 1
+    elif genero == 'F':
+        qtd_feminino += 1
+        
+    print("-" * 35)
+
+# Cálculos dos resultados
+maior_altura = max(alturas)
+menor_altura = min(alturas)
+
+# Exibição dos resultados
+print("\n" + "=" * 35)
+print("        RESULTADOS FINAIS        ")
+print("=" * 35)
+print(f"• Maior altura do grupo: {maior_altura:.2f}m")
+print(f"• Menor altura do grupo: {menor_altura:.2f}m")
+
+if qtd_masculino > 0:
+    media_m = soma_altura_masculino / qtd_masculino
+    print(f"• Média de altura dos homens: {media_m:.2f}m")
+else:
+    print("• Média de altura dos homens: Nenhuma pessoa do gênero masculino foi informada.")
+
+print(f"• Número de mulheres no grupo: {qtd_feminino}")
+print("=" * 35)
+
+===================================
+• Maior altura do grupo: 1.95m
+• Menor altura do grupo: 1.40m
+• Média de altura dos homens: 1.72m
+• Número de mulheres no grupo: 8
